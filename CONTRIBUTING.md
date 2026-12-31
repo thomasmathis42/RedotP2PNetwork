@@ -17,6 +17,12 @@ Set `REDOT_BIN` to the Redot console executable and run:
 ./tools/run_tests.ps1 -RedotBin $env:REDOT_BIN
 ```
 
+To build the release ZIP in `dist/`:
+
+```powershell
+./tools/package_addon.ps1
+```
+
 Before proposing a change:
 
 1. Preserve the stable message/status contract or document a deliberate break.

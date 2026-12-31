@@ -48,8 +48,8 @@ function Invoke-Redot {
             $stepDiagnostics = @(Get-AllowedEngineDiagnostics -Files $diagnosticsFiles -EngineVersion $engineVersion -Step 'editor-import')
         }
         Assert-EngineDiagnostics -Logs @($stdout, $stderr) -AllowedDiagnostics $stepDiagnostics -Label $Label
-        # Known Redot 26.3-stable headless editor shutdown leak; an engine fix
-        # has been submitted. Remove this exception once a fixed engine is pinned.
+        # Known Redot 26.3-stable headless editor shutdown leak. Remove this exception once
+        # a fixed engine is pinned.
         # The fresh class cache above proves import completed before shutdown.
         $knownImportCrash = $LogName -eq 'import' -and $engineVersion.StartsWith('26.3') -and $process.ExitCode -eq -1073741819
         if ($process.ExitCode -ne 0 -and -not $knownImportCrash) { throw "$Label failed with exit code $($process.ExitCode)." }

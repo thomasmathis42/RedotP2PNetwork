@@ -18,9 +18,8 @@ by the addon was found in the 26.2-to-26.3 compatibility review.
 The official 26.3-stable Windows headless editor leaks Canvas, CanvasItem,
 viewport, dummy texture, shaped text, font, and ObjectDB allocations during
 shutdown, including in an empty project without this addon. Short editor runs
-can also exit with access violation `-1073741819`. An engine fix has been
-submitted. Remove the harness exception and its allowlist entries as soon as a
-fixed engine build is pinned in CI.
+can also exit with access violation `-1073741819`. Remove the harness exception
+and its allowlist entries as soon as a fixed engine build is pinned in CI.
 
 `tests/known_engine_diagnostics.txt` contains tight, commented
 `[26.3][editor-import]` regexes only for those known shutdown lines. They apply
@@ -37,9 +36,8 @@ uses that option.
 
 ## Optional RedotSteam provider
 
-The optional RedotSteam provider is not yet qualified on 26.3 because no
-published binary is available. The GDExtension API version is identical, so
-loading is expected but unverified. Without the extension, the provider fails
+RedotSteam has a Windows download that supports 26.2 and 26.3, but the optional
+provider has not been qualified with it yet. Without the extension, the provider fails
 closed with `PROVIDER_UNAVAILABLE` / `ERR_UNAVAILABLE`. A live private-App-ID
 authentication fixture and headless game-server integration also remain
 unqualified. See [transport status](../transports.md).

@@ -35,6 +35,16 @@ remain unavailable. Exact normalized addresses are the default; CIDR requires
 explicit enablement and breadth controls. Steam IDs and other provider handles
 are not authenticated identities merely because a transport reports them.
 
+- Attach moderation before peers connect. Enabling enforcement, adding a ban,
+  or attaching again immediately rechecks tracked peers.
+- CIDR ranges broader than IPv4 `/24` or IPv6 `/64` require high-risk
+  confirmation, and `/16` or `/48` are absolute limits. Configuration can
+  tighten the normal thresholds but cannot lower them below `/24` or `/64`.
+- IPv4-mapped IPv6 addresses normalize to IPv4 for exact and range bans. Mapped
+  prefixes `/96` through `/128` translate to IPv4 `/0` through `/32` and then
+  follow the IPv4 limits, so prefixes below mapped `/112` are rejected. Broader
+  mapped prefixes are rejected.
+
 ## Out of scope for the alpha
 
 - Game-specific semantic validation. A syntactically valid movement or item

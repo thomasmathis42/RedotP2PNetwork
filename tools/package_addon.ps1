@@ -35,16 +35,14 @@ try {
     }
     New-Item -ItemType Directory -Path $stagingPath | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $stagingPath 'addons') | Out-Null
-    New-Item -ItemType Directory -Path (Join-Path $stagingPath 'docs') | Out-Null
 
+    # Everything goes inside the addon's own folder, so extracting the ZIP into a
+    # project never overwrites that project's README or LICENSE.
     Copy-Item -LiteralPath (Join-Path $projectPath 'addons\redot_p2p_network') -Destination (Join-Path $stagingPath 'addons') -Recurse
-    foreach ($fileName in @('README.md', 'LICENSE', 'NOTICE.md', 'SECURITY.md', 'CHANGELOG.md')) {
-        Copy-Item -LiteralPath (Join-Path $projectPath $fileName) -Destination $stagingPath
+    $stagedAddon = Join-Path $stagingPath 'addons\redot_p2p_network'
+    foreach ($fileName in @('LICENSE', 'NOTICE.md', 'SECURITY.md', 'CHANGELOG.md')) {
+        Copy-Item -LiteralPath (Join-Path $projectPath $fileName) -Destination $stagedAddon
     }
-    Copy-Item -LiteralPath (Join-Path $projectPath 'docs\compatibility') -Destination (Join-Path $stagingPath 'docs') -Recurse
-    Copy-Item -LiteralPath (Join-Path $projectPath 'docs\security') -Destination (Join-Path $stagingPath 'docs') -Recurse
-    Copy-Item -LiteralPath (Join-Path $projectPath 'docs\migration-from-godotp2pnetwork.md') -Destination (Join-Path $stagingPath 'docs')
-    Copy-Item -LiteralPath (Join-Path $projectPath 'docs\transports.md') -Destination (Join-Path $stagingPath 'docs')
 
     Add-Type -AssemblyName System.IO.Compression
     if (Test-Path -LiteralPath $archivePath) {
